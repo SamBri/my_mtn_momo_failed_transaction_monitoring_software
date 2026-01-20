@@ -12,6 +12,7 @@ import com.codefilms.entity.Transaction;
 import com.codefilms.notification.DataPayload;
 import com.codefilms.notification.impl.EmailNotificationService;
 import com.codefilms.notification.impl.SlackNotificationService;
+import com.codefilms.utils.AsyncFailedTransactionsClient;
 import com.codefilms.utils.LogUtil;
 
 public class FailedTransactionsJob extends QuartzJobBean {
@@ -58,6 +59,15 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							//3. web gui displays results every 5 seconds. 
+							// publishing transactions message over webhook - causing tight coupling for among same parameterized applications.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+							
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Insufficient_funds.toString())) {
 
@@ -69,6 +79,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Network_error.toString())) {
 
@@ -80,6 +96,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.reversal_issues.toString())) {
 
@@ -92,6 +114,11 @@ public class FailedTransactionsJob extends QuartzJobBean {
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
 
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 						} else if (txn.getTrxMsg0().contains(FailuresType.Switch_error.toString())) {
 
 							// alert support team
@@ -102,6 +129,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Timeout.toString())) {
 
@@ -113,6 +146,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						}
 						 else if (txn.getTrxMsg0().contains(FailuresType.INTERNAL_PROCESSING_ERROR.toString())) {
@@ -125,6 +164,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 								slackChannel.send(dataPayload);
 								emailChannel.send(dataPayload);
+								
+								// messaging...
+								//1. Take the datapayload.
+								//2. post the payload to an endpoint.
+								AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+						
 
 							}		
 						 else if (txn.getTrxMsg0().contains(FailuresType.SERVICE_UNAVAILABLE.toString())) {
@@ -137,6 +182,12 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 								slackChannel.send(dataPayload);
 								emailChannel.send(dataPayload);
+								
+								// messaging...
+								//1. Take the datapayload.
+								//2. post the payload to an endpoint.
+								AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+						
 
 							}	
 						
@@ -159,6 +210,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Insufficient_funds.toString())) {
 
@@ -170,6 +228,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Network_error.toString())) {
 
@@ -181,6 +246,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.reversal_issues.toString())) {
 
@@ -192,6 +264,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Switch_error.toString())) {
 
@@ -203,6 +282,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.Timeout.toString())) {
 
@@ -214,6 +300,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						} else if (txn.getTrxMsg0().contains(FailuresType.INTERNAL_PROCESSING_ERROR.toString())) {
 
@@ -225,6 +318,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 							slackChannel.send(dataPayload);
 							emailChannel.send(dataPayload);
+							
+							
+							// messaging...
+							//1. Take the datapayload.
+							//2. post the payload to an endpoint.
+							AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+					
 
 						}
 						 else if (txn.getTrxMsg0().contains(FailuresType.SERVICE_UNAVAILABLE.toString())) {
@@ -237,6 +337,13 @@ public class FailedTransactionsJob extends QuartzJobBean {
 
 								slackChannel.send(dataPayload);
 								emailChannel.send(dataPayload);
+								
+								
+								// messaging...
+								//1. Take the datapayload.
+								//2. post the payload to an endpoint.
+								AsyncFailedTransactionsClient.pushTransactions(dataPayload);
+						
 
 							}
 						
